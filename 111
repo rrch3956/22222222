@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>沒帶課本的那一夜</title>
+  <style>
+    body {
+      font-family: "Microsoft JhengHei", sans-serif;
+      line-height: 1.6;
+      background-color: #f8f8f8;
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+    .paragraph {
+      display: none;
+      margin-bottom: 20px;
+    }
+    .paragraph.visible {
+      display: block;
+    }
+    #controls {
+      text-align: center;
+      margin-top: 20px;
+    }
+    #controls button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 0 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>沒帶課本的那一夜</h1>
+
+  <div id="story">
+    <!-- 每一段文字放一個 div -->
+    <div class="paragraph">
+      這是一個平凡的夜晚，在一個補習班，沒帶東西是一件非常平常的事，但今天卻異常的不一様...
+    </div>
+    <div class="paragraph">
+      當我發現我沒帶到課本時，內之的恐懼已達到巔峰，上時我知道已經為時以晚了...
+    </div>
+    <div class="paragraph">
+      就算在叫爸媽送也來不及了，也許會被罵，但，我不一様，或許，在今晚會是人生重大的轉折點...
+    </div>
+    <!-- 以下繼續把你小說的每段文字完整放入，保持順序 -->
+    <div class="paragraph">
+      「這不是夢，這是一場『測試』。」我愣住了，喉嚨乾得發不出聲音。陌生人繼續說道：「從你沒帶課本的那一刻，你就被選中了...
+    </div>
+    <div class="paragraph">
+      我腦袋轟的一聲。這不是單純的夢，而是某種……實驗？某種掌控一切的力量在觀察我？
+    </div>
+    <div class="paragraph">
+      「那我該怎麼做？」我顫抖地問。陌生人停下腳步，瞳孔突然變成一片漆黑...
+    </div>
+    <div class="paragraph">
+      我心跳得快要炸裂。一個個課本閃過，封面上全是我的名字，還有日期...
+    </div>
+    <div class="paragraph">
+      這一次，我沒有立刻回答。我盯著老師的眼睛，發現他的眼白中竟然閃爍著和剛才一樣的黑色光芒...
+    </div>
+    <div class="paragraph">
+      我深吸一口氣，第一次勇敢地抬頭回答：「我帶了。」老師的臉僵住...
+    </div>
+    <div class="paragraph">
+      而耳邊最後響起的，是那個陌生人的聲音：「歡迎來到現實的背面。」我帶了...
+    </div>
+    <div class="paragraph">
+      懸浮的課本在我面前停住，那些記錄我無數可能的書頁像是被按下暫停鍵...
+    </div>
+    <div class="paragraph">
+      裂縫爆開了。光像潮水般沖出，吞噬了黑暗的長廊...
+    </div>
+    <div class="paragraph">
+      我以為我贏了。我以為我把那個操縱我的系統打敗...
+    </div>
+    <div class="paragraph">
+      我把筆記本放回抽屜，然後把鑰匙轉了兩圈...
+    </div>
+    <div class="paragraph">
+      或許，這就是結局：沒有誰能完全贏得自由，只有輪替著的選擇者和被選擇者。
+    </div>
+  </div>
+
+  <div id="controls">
+    <button id="prevBtn">上一段</button>
+    <button id="nextBtn">下一段</button>
+  </div>
+
+  <script>
+    const paragraphs = document.querySelectorAll('.paragraph');
+    let currentIndex = 0;
+
+    function showParagraph(index) {
+      paragraphs.forEach((p, i) => {
+        p.classList.remove('visible');
+        if (i === index) p.classList.add('visible');
+      });
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (currentIndex < paragraphs.length - 1) {
+        currentIndex++;
+        showParagraph(currentIndex);
+      }
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        showParagraph(currentIndex);
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === "ArrowRight") {
+        if (currentIndex < paragraphs.length - 1) currentIndex++;
+        showParagraph(currentIndex);
+      } else if (e.key === "ArrowLeft") {
+        if (currentIndex > 0) currentIndex--;
+        showParagraph(currentIndex);
+      }
+    });
+
+    window.onload = () => showParagraph(currentIndex);
+  </script>
+</body>
+</html>
